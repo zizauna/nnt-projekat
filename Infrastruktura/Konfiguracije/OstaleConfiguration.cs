@@ -32,3 +32,11 @@ public class GrupniTreningConfiguration : IEntityTypeConfiguration<GrupniTrening
         b.Property(t => t.Naziv).HasMaxLength(50).IsRequired();
     }
 }
+public class ZaposleniConfiguration : IEntityTypeConfiguration<Zaposleni>
+{
+    public void Configure(EntityTypeBuilder<Zaposleni> b)
+    {
+        b.Property(z => z.Ime).HasMaxLength(50);
+        b.Property(z => z.Prezime).HasMaxLength(50);
+    }
+}

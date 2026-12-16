@@ -1,9 +1,10 @@
 ﻿using Domen;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastruktura
 {
-    public class FitnesContext:DbContext
+    public class FitnesContext : IdentityDbContext<Zaposleni>
     {
         public FitnesContext(DbContextOptions<FitnesContext> options):base(options) { }
 

@@ -1,11 +1,13 @@
 ﻿using Domen;
 using Infrastruktura;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace Api.Seed;
 
 public static class PocetniPodaci
 {
+
     public static async Task PripremiBazuAsync(IServiceProvider services, bool resetuj)
     {
         using var scope = services.CreateScope();
@@ -15,12 +17,51 @@ public static class PocetniPodaci
         {
             await context.Database.EnsureDeletedAsync();
         }
+
         await context.Database.MigrateAsync();
 
+        if (!await context.Users.AnyAsync())
+        {
+            await NapuniZaposleneAsync(scope.ServiceProvider);
+        }
         if (!await context.Clanovi.AnyAsync())
         {
             await NapuniPodatkeAsync(context);
         }
+    }
+    private static async Task NapuniZaposleneAsync(IServiceProvider sp)
+    {
+        var roleManager = sp.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = sp.GetRequiredService<UserManager<Zaposleni>>();
+
+        foreach (var uloga in new[] { Uloge.Menadzer, Uloge.Recepcioner })
+        {
+            if (!await roleManager.RoleExistsAsync(uloga))
+            {
+                await roleManager.CreateAsync(new IdentityRole(uloga));
+            }
+        }
+
+        await KreirajZaposlenogAsync(userManager, "menadzer", "menadzer123", "Milan", "Milanović", Uloge.Menadzer);
+        await KreirajZaposlenogAsync(userManager, "recepcija", "recepcija123", "Rada", "Radić", Uloge.Recepcioner);
+    }
+    private static async Task KreirajZaposlenogAsync(
+        UserManager<Zaposleni> userManager, string korisnickoIme, string lozinka, string ime, string prezime, string uloga)
+    {
+        var zaposleni = new Zaposleni
+        {
+            UserName = korisnickoIme,
+            Email = $"{korisnickoIme}@fitnes.rs",
+            Ime = ime,
+            Prezime = prezime
+        };
+
+        var rezultat = await userManager.CreateAsync(zaposleni, lozinka);
+        if (!rezultat.Succeeded)
+        {
+            throw new InvalidOperationException(string.Join(", ", rezultat.Errors.Select(e => e.Description)));
+        }
+        await userManager.AddToRoleAsync(zaposleni, uloga);
     }
 
     private static async Task NapuniPodatkeAsync(FitnesContext context)

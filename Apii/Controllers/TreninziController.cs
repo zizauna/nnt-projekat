@@ -1,12 +1,16 @@
-﻿namespace Api.Controllers;
-
-using Application.Treninzi.Commands;
+﻿using Application.Treninzi.Commands;
 using Application.Treninzi.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Domen;
+using Microsoft.AspNetCore.Authorization;
+namespace Api.Controllers;
 
+
+// ...
 [Route("api/treninzi")]
 [ApiController]
+[Authorize(Roles = Uloge.RecepcionerIliMenadzer)]
 public class TreninziController : ControllerBase
 {
     private readonly ISender sender;

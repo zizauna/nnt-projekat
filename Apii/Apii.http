@@ -1,28 +1,36 @@
 @host = http://localhost:5080
 
-### Svi članovi
+### Bez tokena – očekuje se 401
 GET {{host}}/api/clanovi
 
-### Treninzi – Joga je puna (0 slobodnih mesta)
+### Prijava – recepcija
+# @name recepcija
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "recepcija", "lozinka": "recepcija123" }
+
+### Prijava – menadžer
+# @name menadzer
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "menadzer", "lozinka": "menadzer123" }
+
+### Pogrešna lozinka – očekuje se 401
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "recepcija", "lozinka": "pogresna" }
+
+### Sa tokenom – 200
+GET {{host}}/api/clanovi
+Authorization: Bearer {{recepcija.response.body.$.token}}
+
+### Treninzi
 GET {{host}}/api/treninzi
+Authorization: Bearer {{recepcija.response.body.$.token}}
 
-### Validacija – očekuje se 400
-POST {{host}}/api/clanovi
-Content-Type: application/json
-
-{ "ime": "", "prezime": "Test", "email": "nije-email", "brojKartice": "123" }
-
-### Isti email kao postojeći član – očekuje se 409
-POST {{host}}/api/clanovi
-Content-Type: application/json
-
-{ "ime": "Nova", "prezime": "Una", "email": "una@fitnes.rs", "brojKartice": "K-0099" }
-
-### Brisanje Jelene (proverite Id u listi članova)
+### Brisanje člana (proverite Id u listi)
 DELETE {{host}}/api/clanovi/3
-
-### Jelena više ne postoji – 404
-GET {{host}}/api/clanovi/3
-
-### Joga posle brisanja – oslobodilo se mesto
-GET {{host}}/api/treninzi
+Authorization: Bearer {{recepcija.response.body.$.token}}ninzi

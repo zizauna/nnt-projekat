@@ -2,11 +2,16 @@
 using Application.Clanovi.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Domen;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Api.Controllers;
 
-[Route("api/clanovi")]
+
+// ...
+[Route("api/clanovi")]          
 [ApiController]
+[Authorize(Roles = Uloge.RecepcionerIliMenadzer)]
 public class ClanoviController : ControllerBase
 {
     private readonly ISender sender;

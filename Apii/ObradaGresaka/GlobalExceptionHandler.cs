@@ -25,6 +25,7 @@ namespace Api.ObradaGresaka
                     NijePronadjenoException e => Results.Problem(title: "Nije pronađeno", detail: e.Message, statusCode: StatusCodes.Status404NotFound),
                     KonfliktException e => Results.Problem(title: "Konflikt", detail: e.Message, statusCode: StatusCodes.Status409Conflict),
                     PoslovnoPraviloException e => Results.Problem(title: "Poslovno pravilo", detail: e.Message, statusCode: StatusCodes.Status400BadRequest),
+                    AuthException e => Results.Problem(title: "Neuspešna prijava", detail: e.Message, statusCode: StatusCodes.Status401Unauthorized),
 
                     _ => null // sve ostalo → 500
                 };
