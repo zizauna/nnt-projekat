@@ -1,6 +1,28 @@
-@Apii_HostAddress = http://localhost:5202
+@host = http://localhost:5080
 
-GET {{Apii_HostAddress}}/weatherforecast/
-Accept: application/json
+### Svi članovi
+GET {{host}}/api/clanovi
 
-###
+### Treninzi – Joga je puna (0 slobodnih mesta)
+GET {{host}}/api/treninzi
+
+### Validacija – očekuje se 400
+POST {{host}}/api/clanovi
+Content-Type: application/json
+
+{ "ime": "", "prezime": "Test", "email": "nije-email", "brojKartice": "123" }
+
+### Isti email kao postojeći član – očekuje se 409
+POST {{host}}/api/clanovi
+Content-Type: application/json
+
+{ "ime": "Nova", "prezime": "Una", "email": "una@fitnes.rs", "brojKartice": "K-0099" }
+
+### Brisanje Jelene (proverite Id u listi članova)
+DELETE {{host}}/api/clanovi/3
+
+### Jelena više ne postoji – 404
+GET {{host}}/api/clanovi/3
+
+### Joga posle brisanja – oslobodilo se mesto
+GET {{host}}/api/treninzi

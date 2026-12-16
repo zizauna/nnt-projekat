@@ -18,7 +18,7 @@ namespace Application.Treninzi.Queries
         {
             var treninzi = await uow.Treninzi.GetSveSaRezervacijamaAsync(cancellationToken);
 
-            // Slobodna mesta = kapacitet minus AKTIVNE rezervacije (otkazane se ne računaju)
+            //slobodna mesta = kapacitet minus AKTIVNE rezervacije (otkazane se ne računaju)
             return treninzi
                 .Select(t => new TreningDTO(
                     t.Id, t.Naziv, t.Pocetak, t.Kapacitet,

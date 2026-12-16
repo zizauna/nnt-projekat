@@ -1,3 +1,5 @@
+using Api.ObradaGresaka;
+using Api.Seed;
 using Application.Clanovi.Commands;
 using Application.Zajednicko;
 using Domen.Interfejsi;
@@ -8,11 +10,12 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ---------- Baza i Unit of Work ----------
 builder.Services.AddDbContext<FitnesContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Fitnes")));
-
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
+// ---------- CQRS: MediatR + FluentValidation ----------
 builder.Services.AddValidatorsFromAssemblyContaining<KreirajClanaValidator>();
 builder.Services.AddMediatR(conf =>
 {
@@ -20,23 +23,23 @@ builder.Services.AddMediatR(conf =>
     conf.AddOpenBehavior(typeof(ValidationBehavior<,>));
 });
 
-// Add services to the container.
-
+// ---------- Web API ----------
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Primeni migracije i napuni bazu početnim podacima (ako je prazna)
+await PocetniPodaci.PripremiBazuAsync(app.Services, resetuj: false);
+
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
 
 app.MapControllers();
 
