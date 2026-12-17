@@ -1,5 +1,6 @@
 using Api.ObradaGresaka;
 using Api.Seed;
+using Api.Servisi;
 using Application.Auth;
 using Application.Clanovi.Commands;
 using Application.Zajednicko;
@@ -7,6 +8,7 @@ using Domen;
 using Domen.Interfejsi;
 using FluentValidation;
 using Infrastruktura;
+using Infrastruktura.Interceptori;
 using Infrastruktura.Repozitorijumi;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -24,8 +26,16 @@ var jwt = builder.Configuration.GetSection(JwtOptions.Sekcija).Get<JwtOptions>()
 builder.Services.Configure<SoftDeleteOptions>
     (builder.Configuration.GetSection(SoftDeleteOptions.Sekcija));
 // ---------- Baza i Unit of Work ----------
-builder.Services.AddDbContext<FitnesContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Fitnes")));
+// ---------- Baza, interceptor i Unit of Work ----------
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton<ITrenutniKorisnik, TrenutniKorisnik>();
+builder.Services.AddSingleton<SoftDeleteInterceptor>();
+
+builder.Services.AddDbContext<FitnesContext>((sp, options) =>
+    options
+        .UseSqlServer(builder.Configuration.GetConnectionString("Fitnes"))
+        .AddInterceptors(sp.GetRequiredService<SoftDeleteInterceptor>()));
+
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // ---------- CQRS: MediatR + FluentValidation ----------

@@ -1,4 +1,5 @@
 ﻿using Api.Seed;
+using Application.Clanovi.Commands;
 using Application.Clanovi.Queries;
 using Application.Eksperiment;
 using Domen;
@@ -43,6 +44,17 @@ public class MenadzerController : ControllerBase
         }
 
         await PocetniPodaci.PripremiBazuAsync(services, resetuj: true);
+        return NoContent();
+    }
+
+    [HttpGet("clanovi/obrisani")]
+    public async Task<IActionResult> GetObrisani()
+    => Ok(await sender.Send(new GetObrisaniClanoviQuery()));
+
+    [HttpPost("clanovi/{id:int}/vrati")]
+    public async Task<IActionResult> Vrati([FromRoute] int id)
+    {
+        await sender.Send(new VratiObrisanogClanaCommand(id));
         return NoContent();
     }
 }

@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Application.Eksperiment
 {
-    public record StanjeBazeDto(bool SoftDeleteUkljucen, int Clanova, int Uplata, int Dolazaka, int Rezervacija, int AktivnihRezervacija);
+    public record StanjeBazeDto(bool SoftDeleteUkljucen, int Clanova, int ObrisanihClanova, int Uplata, int Dolazaka, int Rezervacija, int AktivnihRezervacija);
 
     public record GetStanjeBazeQuery : IRequest<StanjeBazeDto>;
 
@@ -26,7 +26,7 @@ namespace Application.Eksperiment
         public async Task<StanjeBazeDto> Handle(GetStanjeBazeQuery request, CancellationToken cancellationToken)
         {
             var s = await uow.Statistika.GetStanjeAsync(cancellationToken);
-            return new StanjeBazeDto(softDelete.Ukljucen, s.Clanova, s.Uplata, s.Dolazaka, s.Rezervacija, s.AktivnihRezervacija);
+            return new StanjeBazeDto(softDelete.Ukljucen, s.Clanova, s.ObrisanihClanova, s.Uplata, s.Dolazaka, s.Rezervacija, s.AktivnihRezervacija);
         }
     }
 }

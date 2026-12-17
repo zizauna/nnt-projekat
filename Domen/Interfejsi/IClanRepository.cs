@@ -15,5 +15,11 @@ namespace Domen.Interfejsi
         Task<bool> BrojKarticeZauzetAsync
             (string brojKartice, int? osimClanaId = null, CancellationToken ct = default);
         Task<ClanIstorija?> GetIstorijuAsync(int id, CancellationToken ct = default);
+
+        // Član po Id-ju, i ako je obrisan (IgnoreQueryFilters)
+        Task<Clan?> GetUkljucujuciObrisaneAsync(int id, CancellationToken ct = default);
+
+        // Samo obrisani članovi – menadžerski prikaz
+        Task<List<Clan>> GetObrisaneAsync(CancellationToken ct = default);
     }
 }

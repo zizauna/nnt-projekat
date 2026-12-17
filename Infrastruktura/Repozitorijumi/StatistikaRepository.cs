@@ -17,11 +17,16 @@ namespace Infrastruktura.Repozitorijumi
         }
 
         public async Task<StanjeBaze> GetStanjeAsync(CancellationToken ct = default)
-            => new StanjeBaze(
-                Clanova: await context.Clanovi.CountAsync(ct),
+        {
+            var sviClanovi = context.Clanovi.IgnoreQueryFilters();
+
+            return new StanjeBaze(
+                Clanova: await sviClanovi.CountAsync(ct),
+                ObrisanihClanova: await sviClanovi.CountAsync(c => c.IsDeleted, ct),
                 Uplata: await context.Uplate.CountAsync(ct),
                 Dolazaka: await context.Dolasci.CountAsync(ct),
                 Rezervacija: await context.Rezervacije.CountAsync(ct),
                 AktivnihRezervacija: await context.Rezervacije.CountAsync(r => r.Status == StatusRezervacije.Aktivna, ct));
+        }
     }
 }

@@ -1,6 +1,8 @@
-﻿namespace Domen
+﻿using Domen.Interfejsi;
+
+namespace Domen
 {
-    public class Clan
+    public class Clan:ISoftDelete
     {
         public int Id { get; set; }
         public string Ime { get; set; } = "";
@@ -16,5 +18,11 @@
 
         // M:N – član se prijavljuje na više treninga, preko Rezervacije
         public List<Rezervacija> Rezervacije { get; set; } = [];
+
+        // Soft delete
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedAt { get; set; }
+        public string? DeletedBy { get; set; }
+
     }
 }

@@ -47,4 +47,16 @@ namespace Application.Clanovi.Queries
             return istorija is null ? null : ClanIstorijaDTO.Iz(istorija);
         }
     }
+
+    // ---------- Obrisani članovi (menadžer) ----------
+    public record GetObrisaniClanoviQuery : IRequest<List<ObrisanClanDto>>;
+
+    public class GetObrisaniClanoviQueryHandler : IRequestHandler<GetObrisaniClanoviQuery, List<ObrisanClanDto>>
+    {
+        private readonly IUnitOfWork uow;
+        public GetObrisaniClanoviQueryHandler(IUnitOfWork uow) => this.uow = uow;
+
+        public async Task<List<ObrisanClanDto>> Handle(GetObrisaniClanoviQuery request, CancellationToken cancellationToken)
+            => (await uow.Clanovi.GetObrisaneAsync(cancellationToken)).Select(ObrisanClanDto.Iz).ToList();
+    }
 }

@@ -3,6 +3,12 @@
 ### Bez tokena – očekuje se 401
 GET {{host}}/api/clanovi
 
+
+### Reset baze (menadžer)
+POST {{host}}/api/menadzer/reset
+Authorization: Bearer {{menadzer.response.body.$.token}}
+
+
 ### Prijava – recepcija
 # @name recepcija
 POST {{host}}/api/auth/login
@@ -33,4 +39,16 @@ Authorization: Bearer {{recepcija.response.body.$.token}}
 
 ### Brisanje člana (proverite Id u listi)
 DELETE {{host}}/api/clanovi/3
+Authorization: Bearer {{recepcija.response.body.$.token}}
+
+### Obrisani članovi (menadžer)
+GET {{host}}/api/menadzer/clanovi/obrisani
+Authorization: Bearer {{menadzer.response.body.$.token}}
+
+### Vraćanje člana (menadžer)
+POST {{host}}/api/menadzer/clanovi/3/vrati
+Authorization: Bearer {{menadzer.response.body.$.token}}
+
+### Recepcioner ne sme u menadžerski deo – 403
+GET {{host}}/api/menadzer/clanovi/obrisani
 Authorization: Bearer {{recepcija.response.body.$.token}}

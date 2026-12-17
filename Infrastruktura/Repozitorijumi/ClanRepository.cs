@@ -34,6 +34,7 @@ namespace Infrastruktura.Repozitorijumi
 
         public Task<ClanIstorija?> GetIstorijuAsync(int id, CancellationToken ct = default)
     => context.Clanovi
+        .IgnoreQueryFilters()
         .Where(c => c.Id == id)
         .Select(c => new ClanIstorija(
             c.Id,
@@ -43,5 +44,18 @@ namespace Infrastruktura.Repozitorijumi
             c.Dolasci.Count,
             c.Rezervacije.Count))
         .FirstOrDefaultAsync(ct);
+
+        public Task<Clan?> GetUkljucujuciObrisaneAsync(int id, CancellationToken ct = default)
+    => context.Clanovi
+        .IgnoreQueryFilters()
+        .FirstOrDefaultAsync(c => c.Id == id, ct);
+
+        public Task<List<Clan>> GetObrisaneAsync(CancellationToken ct = default)
+            => context.Clanovi
+                .IgnoreQueryFilters()
+                .AsNoTracking()
+                .Where(c => c.IsDeleted)
+                .OrderByDescending(c => c.DeletedAt)
+                .ToListAsync(ct);
     }
 }

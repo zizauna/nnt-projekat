@@ -24,7 +24,7 @@ public static class PocetniPodaci
         {
             await NapuniZaposleneAsync(scope.ServiceProvider);
         }
-        if (!await context.Clanovi.AnyAsync())
+        if (!await context.Clanovi.IgnoreQueryFilters().AnyAsync())
         {
             await NapuniPodatkeAsync(context);
         }

@@ -18,6 +18,11 @@ namespace Infrastruktura.Konfiguracije
             b.Property(c => c.Email).HasMaxLength(100).IsRequired();
             b.Property(c => c.BrojKartice).HasMaxLength(20).IsRequired();
 
+            b.Property(c => c.DeletedBy).HasMaxLength(256);
+
+            // Global query filter: svaki upit nad članovima automatski dobija WHERE IsDeleted = 0
+            b.HasQueryFilter(c => !c.IsDeleted);
+
             //dva člana ne mogu imati isti email ni istu karticu!!!
             b.HasIndex(c => c.Email).IsUnique();
             b.HasIndex(c => c.BrojKartice).IsUnique();
