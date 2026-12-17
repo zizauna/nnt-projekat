@@ -23,9 +23,9 @@ namespace Infrastruktura.Konfiguracije
             // Global query filter: svaki upit nad članovima automatski dobija WHERE IsDeleted = 0
             b.HasQueryFilter(c => !c.IsDeleted);
 
-            //dva člana ne mogu imati isti email ni istu karticu!!!
-            b.HasIndex(c => c.Email).IsUnique();
-            b.HasIndex(c => c.BrojKartice).IsUnique();
+            // Jedinstvenost važi samo među AKTIVNIM članovima
+            b.HasIndex(c => c.Email).IsUnique().HasFilter("[IsDeleted] = 0");
+            b.HasIndex(c => c.BrojKartice).IsUnique().HasFilter("[IsDeleted] = 0");
 
             //brisanje člana briše i njegove uplate i dolaske!!!!
             b.HasMany(c => c.Uplate)

@@ -1,3 +1,4 @@
+using Api.BackServisi;
 using Api.ObradaGresaka;
 using Api.Seed;
 using Api.Servisi;
@@ -71,6 +72,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 builder.Services.AddAuthorization();
+
+
+// ---------- Pozadinsko trajno brisanje ----------
+builder.Services.AddHostedService<CiscenjeObrisanihClanova>();
 
 // ---------- Web API ----------
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();

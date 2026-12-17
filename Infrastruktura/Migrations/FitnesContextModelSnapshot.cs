@@ -69,10 +69,12 @@ namespace Infrastruktura.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("BrojKartice")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
 
                     b.HasIndex("Email")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IsDeleted] = 0");
 
                     b.ToTable("Clanovi", (string)null);
                 });
