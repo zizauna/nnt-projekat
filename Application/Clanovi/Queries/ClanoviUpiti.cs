@@ -32,4 +32,19 @@ namespace Application.Clanovi.Queries
             return clan is null ? null : ClanDto.Iz(clan);
         }
     }
+
+    // ---------- Istorija člana (menadžer) ----------
+    public record GetIstorijaClanaQuery(int Id) : IRequest<ClanIstorijaDTO?>;
+
+    public class GetIstorijaClanaQueryHandler : IRequestHandler<GetIstorijaClanaQuery, ClanIstorijaDTO?>
+    {
+        private readonly IUnitOfWork uow;
+        public GetIstorijaClanaQueryHandler(IUnitOfWork uow) => this.uow = uow;
+
+        public async Task<ClanIstorijaDTO?> Handle(GetIstorijaClanaQuery request, CancellationToken cancellationToken)
+        {
+            var istorija = await uow.Clanovi.GetIstorijuAsync(request.Id, cancellationToken);
+            return istorija is null ? null : ClanIstorijaDTO.Iz(istorija);
+        }
+    }
 }

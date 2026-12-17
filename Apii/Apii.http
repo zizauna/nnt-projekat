@@ -33,4 +33,4 @@ Authorization: Bearer {{recepcija.response.body.$.token}}
 
 ### Brisanje člana (proverite Id u listi)
 DELETE {{host}}/api/clanovi/3
-Authorization: Bearer {{recepcija.response.body.$.token}}ninzi
+Authorization: Bearer {{recepcija.response.body.$.token}}

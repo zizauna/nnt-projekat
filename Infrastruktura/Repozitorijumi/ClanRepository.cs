@@ -31,5 +31,17 @@ namespace Infrastruktura.Repozitorijumi
 
         public Task<bool> BrojKarticeZauzetAsync(string brojKartice, int? osimClanaId = null, CancellationToken ct = default)
             => context.Clanovi.AnyAsync(c => c.BrojKartice == brojKartice && c.Id != osimClanaId, ct);
+
+        public Task<ClanIstorija?> GetIstorijuAsync(int id, CancellationToken ct = default)
+    => context.Clanovi
+        .Where(c => c.Id == id)
+        .Select(c => new ClanIstorija(
+            c.Id,
+            c.Ime + " " + c.Prezime,
+            c.Uplate.Count,
+            c.Uplate.Sum(u => (decimal?)u.Iznos) ?? 0,
+            c.Dolasci.Count,
+            c.Rezervacije.Count))
+        .FirstOrDefaultAsync(ct);
     }
 }

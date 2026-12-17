@@ -14,5 +14,6 @@ namespace Domen.Interfejsi
         Task<bool> EmailZauzetAsync(string email, int? osimClanaId = null, CancellationToken ct = default);
         Task<bool> BrojKarticeZauzetAsync
             (string brojKartice, int? osimClanaId = null, CancellationToken ct = default);
+        Task<ClanIstorija?> GetIstorijuAsync(int id, CancellationToken ct = default);
     }
 }

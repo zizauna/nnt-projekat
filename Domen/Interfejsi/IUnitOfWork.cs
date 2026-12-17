@@ -12,5 +12,7 @@ namespace Domen.Interfejsi
         IGrupniTreningRepository Treninzi { get; }
 
         Task<int> SaveChangesAsync(CancellationToken ct = default);
+
+        IStatistikaRepository Statistika { get; }
     }
 }

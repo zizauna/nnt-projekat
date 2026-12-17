@@ -21,7 +21,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptions.Sekcija));
 var jwt = builder.Configuration.GetSection(JwtOptions.Sekcija).Get<JwtOptions>()
           ?? throw new InvalidOperationException("Nedostaje sekcija Jwt u appsettings.json.");
-
+builder.Services.Configure<SoftDeleteOptions>
+    (builder.Configuration.GetSection(SoftDeleteOptions.Sekcija));
 // ---------- Baza i Unit of Work ----------
 builder.Services.AddDbContext<FitnesContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Fitnes")));
