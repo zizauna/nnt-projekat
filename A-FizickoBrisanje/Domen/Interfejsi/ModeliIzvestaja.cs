@@ -1,0 +1,10 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Domen.Interfejsi;
+
+public record ClanIstorija(int ClanId, string ImePrezime, int BrojUplata, decimal UkupnoUplaceno, int BrojDolazaka, int BrojRezervacija);
+
+public record StanjeBaze(int Clanova, int Uplata, int Dolazaka, int Rezervacija, int AktivnihRezervacija);
+

@@ -1,0 +1,36 @@
+@host = http://localhost:5080
+
+### Bez tokena – očekuje se 401
+GET {{host}}/api/clanovi
+
+### Prijava – recepcija
+# @name recepcija
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "recepcija", "lozinka": "recepcija123" }
+
+### Prijava – menadžer
+# @name menadzer
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "menadzer", "lozinka": "menadzer123" }
+
+### Pogrešna lozinka – očekuje se 401
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "korisnickoIme": "recepcija", "lozinka": "pogresna" }
+
+### Sa tokenom – 200
+GET {{host}}/api/clanovi
+Authorization: Bearer {{recepcija.response.body.$.token}}
+
+### Treninzi
+GET {{host}}/api/treninzi
+Authorization: Bearer {{recepcija.response.body.$.token}}
+
+### Brisanje člana (proverite Id u listi)
+DELETE {{host}}/api/clanovi/3
+Authorization: Bearer {{recepcija.response.body.$.token}}

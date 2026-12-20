@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Apii/Api.csproj" />
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Domen/Domen.csproj" />
+  <Project Path="Eksperiment/Eksperiment.csproj" Id="9858a0a7-bce9-42d6-a1ad-5049eaef3268" />
+  <Project Path="Infrastruktura/Infrastruktura.csproj" />
+</Solution>

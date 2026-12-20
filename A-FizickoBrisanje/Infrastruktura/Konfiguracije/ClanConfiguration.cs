@@ -1,0 +1,37 @@
+﻿using Domen;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Infrastruktura.Konfiguracije
+{
+    public class ClanConfiguration : IEntityTypeConfiguration<Clan>
+    {
+        public void Configure(EntityTypeBuilder<Clan> b)
+        {
+            b.ToTable("Clanovi");
+            //osnovna podesavanja
+            b.Property(c => c.Ime).HasMaxLength(50).IsRequired();
+            b.Property(c => c.Prezime).HasMaxLength(50).IsRequired();
+            b.Property(c => c.Email).HasMaxLength(100).IsRequired();
+            b.Property(c => c.BrojKartice).HasMaxLength(20).IsRequired();
+
+            //dva člana ne mogu imati isti email ni istu karticu!!!
+            b.HasIndex(c => c.Email).IsUnique();
+            b.HasIndex(c => c.BrojKartice).IsUnique();
+
+            //brisanje člana briše i njegove uplate i dolaske!!!!
+            b.HasMany(c => c.Uplate)
+                .WithOne(u => u.Clan)
+                .HasForeignKey(u => u.ClanId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            b.HasMany(c => c.Dolasci)
+                .WithOne(d => d.Clan)
+                .HasForeignKey(d => d.ClanId)
+                .OnDelete(DeleteBehavior.Cascade);
+        }
+    }
+}
