@@ -1,13 +1,9 @@
 ﻿using Application.Exceptions;
+using Application.Interfejsi;
 using Domen;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
 
 namespace Application.Auth
 {
@@ -29,12 +25,12 @@ namespace Application.Auth
     public class LoginCommandHandler : IRequestHandler<LoginCommand, string>
     {
         private readonly UserManager<Zaposleni> userManager;
-        private readonly JwtOptions jwt;
+        private readonly ITokenService tokenService;
 
-        public LoginCommandHandler(UserManager<Zaposleni> userManager, IOptions<JwtOptions> jwt)
+        public LoginCommandHandler(UserManager<Zaposleni> userManager, ITokenService tokenService)
         {
             this.userManager = userManager;
-            this.jwt = jwt.Value;
+            this.tokenService = tokenService;
         }
 
         public async Task<string> Handle(LoginCommand request, CancellationToken cancellationToken)
@@ -45,21 +41,8 @@ namespace Application.Auth
                 throw new AuthException();
             }
 
-            // Claims = podaci upisani u token: ko je korisnik i koje uloge ima
             var uloge = await userManager.GetRolesAsync(korisnik);
-            var claims = new List<Claim> { new(ClaimTypes.Name, korisnik.UserName!) };
-            claims.AddRange(uloge.Select(u => new Claim(ClaimTypes.Role, u)));
-
-            var credentials = new SigningCredentials(
-                new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Kljuc)),
-                SecurityAlgorithms.HmacSha256);
-
-            var token = new JwtSecurityToken(
-                claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(jwt.TrajanjeMinuta),
-                signingCredentials: credentials);
-
-            return new JwtSecurityTokenHandler().WriteToken(token);
+            return tokenService.GenerisiToken(korisnik.UserName!, uloge);
         }
     }
 }

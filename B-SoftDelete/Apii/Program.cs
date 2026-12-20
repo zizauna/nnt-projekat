@@ -4,11 +4,12 @@ using Api.Seed;
 using Api.Servisi;
 using Application.Auth;
 using Application.Clanovi.Commands;
+using Application.Interfejsi;
 using Application.Zajednicko;
 using Domen;
-using Application.Interfejsi;
 using FluentValidation;
 using Infrastruktura;
+using Infrastruktura.Autentifikacija;
 using Infrastruktura.Interceptori;
 using Infrastruktura.Repozitorijumi;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -27,6 +28,7 @@ var jwt = builder.Configuration.GetSection(JwtOptions.Sekcija).Get<JwtOptions>()
 builder.Services.Configure<SoftDeleteOptions>
     (builder.Configuration.GetSection(SoftDeleteOptions.Sekcija));
 // ---------- Baza i Unit of Work ----------
+builder.Services.AddScoped<ITokenService, JwtTokenService>();
 // ---------- Baza, interceptor i Unit of Work ----------
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton<ITrenutniKorisnik, TrenutniKorisnik>();
