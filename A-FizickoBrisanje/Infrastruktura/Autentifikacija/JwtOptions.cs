@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Auth
+namespace Infrastruktura.Autentifikacija
 {
     public class JwtOptions
     {

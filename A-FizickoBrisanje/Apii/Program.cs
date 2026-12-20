@@ -1,12 +1,12 @@
 using Api.ObradaGresaka;
 using Api.Seed;
-using Application.Auth;
 using Application.Clanovi.Commands;
+using Application.Interfejsi;
 using Application.Zajednicko;
 using Domen;
-using Application.Interfejsi;
 using FluentValidation;
 using Infrastruktura;
+using Infrastruktura.Autentifikacija;
 using Infrastruktura.Repozitorijumi;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -26,6 +26,7 @@ builder.Services.Configure<SoftDeleteOptions>
 // ---------- Baza i Unit of Work ----------
 builder.Services.AddDbContext<FitnesContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Fitnes")));
+builder.Services.AddScoped<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // ---------- CQRS: MediatR + FluentValidation ----------
