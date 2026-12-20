@@ -4,7 +4,7 @@ using Application.Auth;
 using Application.Clanovi.Commands;
 using Application.Zajednicko;
 using Domen;
-using Domen.Interfejsi;
+using Application.Interfejsi;
 using FluentValidation;
 using Infrastruktura;
 using Infrastruktura.Repozitorijumi;

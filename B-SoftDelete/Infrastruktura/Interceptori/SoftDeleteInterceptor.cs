@@ -1,13 +1,8 @@
-﻿using Domen;
-using Domen.Interfejsi;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿global using Domen;
+using Application.Interfejsi;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Options;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Infrastruktura.Interceptori
 {

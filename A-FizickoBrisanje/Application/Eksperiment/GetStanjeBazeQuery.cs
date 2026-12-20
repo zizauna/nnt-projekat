@@ -1,5 +1,5 @@
 ﻿using Domen;
-using Domen.Interfejsi;
+using Application.Interfejsi;
 using MediatR;
 using Microsoft.Extensions.Options;
 using System;

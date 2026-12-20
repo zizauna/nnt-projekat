@@ -1,4 +1,4 @@
-﻿using Domen.Interfejsi;
+﻿using Application.Interfejsi;
 
 namespace Api.Servisi
 {

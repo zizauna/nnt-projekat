@@ -1,6 +1,6 @@
 ﻿using Application.Exceptions;
 using Domen;
-using Domen.Interfejsi;
+using Application.Interfejsi;
 using FluentValidation;
 using MediatR;
 using System;

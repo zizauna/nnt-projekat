@@ -1,4 +1,4 @@
-﻿using Domen.Interfejsi;
+﻿using Application.Interfejsi;
 using System;
 using System.Collections.Generic;
 using System.Text;

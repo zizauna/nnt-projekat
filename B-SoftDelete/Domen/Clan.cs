@@ -1,4 +1,4 @@
-﻿using Domen.Interfejsi;
+﻿using Domen;
 
 namespace Domen
 {

@@ -1,5 +1,5 @@
 ﻿using Domen;
-using Domen.Interfejsi;
+using Application.Interfejsi;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;

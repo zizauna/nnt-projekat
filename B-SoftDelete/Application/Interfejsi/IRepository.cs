@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Domen;
 
-namespace Domen.Interfejsi
+namespace Application.Interfejsi
 {
     public interface IRepository<T>where T : class
     {

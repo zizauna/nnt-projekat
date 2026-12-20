@@ -17,6 +17,10 @@ Content-Type: application/json
 
 { "korisnickoIme": "menadzer", "lozinka": "menadzer123" }
 
+### Reset baze (menadžer)
+POST {{host}}/api/menadzer/reset
+Authorization: Bearer {{menadzer.response.body.$.token}}
+
 ### Pogrešna lozinka – očekuje se 401
 POST {{host}}/api/auth/login
 Content-Type: application/json
@@ -34,3 +38,4 @@ Authorization: Bearer {{recepcija.response.body.$.token}}
 ### Brisanje člana (proverite Id u listi)
 DELETE {{host}}/api/clanovi/3
 Authorization: Bearer {{recepcija.response.body.$.token}}
+

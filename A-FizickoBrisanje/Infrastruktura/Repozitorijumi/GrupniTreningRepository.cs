@@ -1,9 +1,10 @@
 ﻿using Domen;
-using Domen.Interfejsi;
+using Application.Interfejsi;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
+
 
 namespace Infrastruktura.Repozitorijumi
 {
