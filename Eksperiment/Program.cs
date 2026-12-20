@@ -36,7 +36,7 @@ var fajl = $"rezultati-{oznakaVerzije}-{DateTime.Now:yyyyMMdd-HHmmss}.md";
 await File.WriteAllTextAsync(fajl, izvestaj.ToString());
 Console.WriteLine($"Rezultati su sačuvani u: {Path.GetFullPath(fajl)}");
 
-// =====================================================================
+
 
 async Task<(string Tekst, string Verzija)> Scenario(int broj)
 {
@@ -53,7 +53,7 @@ async Task<(string Tekst, string Verzija)> Scenario(int broj)
     var clanovi = await Get<List<ClanDto>>("api/clanovi", tokenRecepcija) ?? [];
     var cilj = ciljniEmailovi.Select(e => clanovi.Single(c => c.Email == e)).ToList();
 
-    // ---- PRE brisanja ----
+   
     var istorijaPre = new Dictionary<int, Istorija?>();
     foreach (var c in cilj)
     {
@@ -61,7 +61,7 @@ async Task<(string Tekst, string Verzija)> Scenario(int broj)
     }
     var jogaPre = await SlobodnaMesta("Joga");
 
-    // ---- Brisanje 5 članova (recepcija) ----
+    
     var statusBrisanja = new Dictionary<int, HttpStatusCode>();
     foreach (var c in cilj)
     {
@@ -71,7 +71,7 @@ async Task<(string Tekst, string Verzija)> Scenario(int broj)
     var jogaPosle = await SlobodnaMesta("Joga");
     var stanjePosle = await Get<StanjeBaze>("api/menadzer/stanje", tokenMenadzer);
 
-    // ---- Ivana dolazi ponovo i upisuje se kao NOV član (isti email i kartica) ----
+    
     var ivana = cilj[4];
     var ponovniUpis = await Posalji(HttpMethod.Post, "api/clanovi", tokenRecepcija, new
     {
@@ -81,7 +81,7 @@ async Task<(string Tekst, string Verzija)> Scenario(int broj)
         brojKartice = ivana.BrojKartice
     });
 
-    // ---- POSLE brisanja: šta se vidi i može li da se vrati ----
+    
     sb.AppendLine("| Član | Istorija pre (uplate/dolasci/rez.) | DELETE | GET /clanovi/{id} posle | Istorija posle (menadžer) | Vraćanje | GET posle vraćanja |");
     sb.AppendLine("|---|---|---|---|---|---|---|");
 
